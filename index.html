@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    .navbar{
+        /* background-color: rgb(94, 88, 88); */
+        color: white;
+        padding: 10px 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background-color: #333;
+    }
+    .nav-links{
+        list-style: none;
+        display: flex;
+        gap: 20px;
+    }
+    .nav-links li a{
+        text-decoration: none;
+        color: white;
+    }
+    .burger{
+        /* height: 60px; */
+        display: none;
+        cursor: pointer;
+
+    }
+    @media (max-width:768px){
+        .nav-links{
+            display: none;
+            flex-direction: column;
+            background-color: #444;
+            position: absolute;
+            top: 60px;
+            right: 20px;
+            width: 150px;
+            padding: 10px;
+            border: 5px;
+        }
+        .nav-links.show{
+            display: flex;
+        }
+        .burger{
+            display: block;
+        }
+    }
+</style>
+<body>
+    <nav class="navbar">
+    <div class="logo">MyLogo</div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#">Home</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#">Services</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+    <div class="burger" id="burger">
+        <img src="img/icons8-hamburger-16.png" alt="" width="30" height="30">
+    </div>
+  </nav>
+  <script>
+    var burger = document.getElementById('burger');
+    var navlinks = document.getElementById('navLinks');
+    burger.addEventListener("click",()=>{
+        navlinks.classList.toggle('show');
+        
+        
+        
+    });
+  </script>
+</body>
+</html>
